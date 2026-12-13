@@ -10,4 +10,9 @@ export const SITE = {
     city: "Vadodara",
     region: "Gujarat",
     country: "IN",
+    cin: "U74103GJ2025PTC170404",
+    streetAddress: "Block No. 194, TP No. 2, Sevasi, T B Sanatorium",
+    postalCode: "391101",
+    linkedin: "https://www.linkedin.com/company/alevate-spaces",
+    grievanceOfficer: "Jimit Shah",
 } as const;

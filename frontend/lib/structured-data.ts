@@ -10,8 +10,11 @@ export const ORGANIZATION_JSON_LD = {
     description: SITE.description,
     email: SITE.email,
     telephone: SITE.phone,
+    sameAs: [SITE.linkedin],
     address: {
         "@type": "PostalAddress",
+        streetAddress: SITE.streetAddress,
+        postalCode: SITE.postalCode,
         addressLocality: SITE.city,
         addressRegion: SITE.region,
         addressCountry: SITE.country,

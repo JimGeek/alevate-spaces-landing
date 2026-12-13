@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+
 export function Footer() {
     return (
         <footer id="contact" className="py-12 border-t border-white/5 bg-[#050505]">
@@ -36,8 +39,9 @@ export function Footer() {
                         </p>
                     </div>
                     <div className="flex gap-6 text-sm text-muted-foreground">
-                        <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-                        <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+                        <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+                        <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+                        <a href={SITE.linkedin} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
                     </div>
                 </div>
             </div>

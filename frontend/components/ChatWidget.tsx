@@ -274,6 +274,10 @@ export function ChatWidget({ initialOpen = false }: { initialOpen?: boolean }) {
                             >
                                 Start Chat
                             </button>
+                            <p className="text-xs text-muted-foreground text-center">
+                                By chatting you agree to our{' '}
+                                <a href="/privacy" target="_blank" className="underline">Privacy Policy</a>.
+                            </p>
                         </div>
                     ) : (
                         <>
