@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "api.superhomes.app",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.superhomes.app",
+      },
     ],
   },
 };
