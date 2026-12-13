@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FounderStory } from "@/components/FounderStory";
 import { CareersSection } from "@/components/CareersSection";
 import { Founder } from "@/types";
-import { Quote, Linkedin, Hammer, Lightbulb, Users } from "lucide-react";
-import Image from "next/image";
+import { Hammer, Lightbulb } from "lucide-react";
 
 export const metadata: Metadata = {
     title: "Founders",
@@ -90,83 +90,8 @@ export default async function FoundersPage() {
                 </div>
             </section>
 
-            {/* 3. Meet the Founders (Detailed) */}
-            <section className="py-32 container mx-auto px-6 relative">
-                <div className="absolute left-0 top-1/4 w-px h-1/2 bg-gradient-to-b from-transparent via-primary/50 to-transparent -ml-6 hidden xl:block" />
-
-                <h2 className="text-4xl font-bold mb-20 text-center md:text-left flex items-center gap-4">
-                    <Users className="w-10 h-10 text-primary" />
-                    The Visionaries
-                </h2>
-
-                <div className="space-y-32">
-                    {founders.map((founder, index) => (
-                        <div key={founder.id} className={`flex flex-col lg:flex-row gap-16 items-start ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-
-                            {/* Visual Side */}
-                            <div className="w-full lg:w-5/12 relative">
-                                <div className="aspect-[4/5] rounded-tl-[4rem] rounded-br-[4rem] overflow-hidden relative group shadow-2xl shadow-black/50 border border-white/10">
-                                    <div className="absolute inset-0 z-0">
-                                        <div className="absolute inset-0 bg-zinc-900" />
-                                        <Image
-                                            src={founder.photo}
-                                            alt={founder.name}
-                                            fill
-                                            className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                                            sizes="(max-width: 1024px) 100vw, 40vw"
-                                        />
-                                    </div>
-                                    {/* Quote Overlay */}
-                                    {founder.vision_quote && (
-                                        <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 via-black/60 to-transparent backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end z-10">
-                                            <Quote className="w-8 h-8 text-primary mb-4" />
-                                            <p className="text-lg md:text-xl text-white font-medium italic leading-relaxed translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                                "{founder.vision_quote}"
-                                            </p>
-                                        </div>
-                                    )}
-                                </div>
-                                {/* Decorative corner */}
-                                <div className={`absolute -z-10 top-[-20px] ${index % 2 === 0 ? 'left-[-20px]' : 'right-[-20px]'} w-24 h-24 border-t-2 border-l-2 border-primary/30 rounded-tl-3xl`} />
-                            </div>
-
-                            {/* Info Side */}
-                            <div className="w-full lg:w-7/12 pt-4">
-                                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-white/10 pb-8">
-                                    <div>
-                                        <h3 className="text-5xl font-bold text-foreground mb-2">{founder.name}</h3>
-                                        <p className="text-xl text-primary font-medium tracking-wide uppercase">{founder.role}</p>
-                                    </div>
-                                    <div className="flex gap-4">
-                                        {founder.linkedin_url && (
-                                            <a href={founder.linkedin_url} target="_blank" rel="noreferrer" aria-label={`${founder.name} on LinkedIn`} className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-foreground hover:text-primary transition-all border border-white/5">
-                                                <Linkedin size={20} />
-                                            </a>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="grid md:grid-cols-3 gap-8 mb-10">
-                                    <div className="md:col-span-2 text-lg text-muted-foreground leading-relaxed">
-                                        {founder.bio}
-                                    </div>
-                                    <div className="md:col-span-1">
-                                        <h4 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 border-l-2 border-primary pl-3">Expertise</h4>
-                                        <ul className="space-y-2">
-                                            {founder.expertise?.map((skill, i) => (
-                                                <li key={i} className="text-sm text-muted-foreground flex items-center gap-2">
-                                                    <span className="w-1.5 h-1.5 rounded-full bg-primary/50" />
-                                                    {skill}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
+            {/* 3. Meet the Founders */}
+            <FounderStory founders={founders} />
 
             {/* 4. Careers Section */}
             <CareersSection />

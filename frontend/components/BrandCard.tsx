@@ -1,110 +1,77 @@
-"use client";
-
 import { Brand } from "@/types";
-import { ArrowUpRight, Clock } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { cn, getImageUrl } from "@/lib/utils";
+import { getImageUrl } from "@/lib/utils";
+
+const COMING_SOON_STAGE = "Pre-launch";
 
 export function BrandCard({ brand }: { brand: Brand }) {
-    const launchDate = brand.launch_date
-        ? new Date(brand.launch_date).toLocaleDateString("en-US", { month: "long", year: "numeric" })
-        : null;
+    const since = brand.launch_date ? new Date(brand.launch_date).getFullYear() : null;
+    const isComingSoon = brand.stage?.name === COMING_SOON_STAGE;
 
-    const CardContent = (
-        <div
-            className="group flex flex-col h-full w-full overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl hover:shadow-primary/5 transition-shadow duration-300 cursor-pointer"
-        >
-            {/* Top Section: Hero Image */}
-            <div className="relative aspect-video w-full overflow-hidden bg-zinc-800">
+    const card = (
+        <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-foreground transition-colors duration-300 group-hover:border-primary/40">
+            {/* Banners carry their own lettering, so nothing is laid over them */}
+            <div className="relative aspect-video w-full overflow-hidden bg-zinc-900">
                 <Image
                     src={getImageUrl(brand.hero_image) || "/placeholder-brand.jpg"}
                     alt={brand.name}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
             </div>
 
-            {/* Bottom Section: Content */}
-            <div className="flex flex-1 flex-col px-6 pb-6 pt-0 relative">
-
-                {/* Overlapping Logo */}
-                <div className="-mt-12 mb-3 inline-block">
-                    {brand.logo ? (
-                        <div className="h-24 w-24 rounded-2xl bg-white border-4 border-zinc-900 shadow-xl relative overflow-hidden">
+            <div className="flex flex-1 flex-col gap-4 p-5">
+                <div className="flex items-center gap-3">
+                    {brand.logo && (
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white">
                             <Image
                                 src={getImageUrl(brand.logo)}
-                                alt={`${brand.name} logo`}
+                                alt=""
                                 fill
-                                className="object-contain p-2"
-                                sizes="96px"
+                                className="object-contain p-1"
+                                sizes="48px"
                             />
                         </div>
-                    ) : (
-                        <div className="h-24 w-24 rounded-2xl bg-zinc-800 border-4 border-zinc-900"></div>
                     )}
-                </div>
-
-                {/* Header */}
-                <div className="mb-3">
-                    <div className="flex justify-between items-start gap-4 mb-1.5">
-                        <h3 className="text-2xl font-bold text-white tracking-tight group-hover:text-primary transition-colors">{brand.name}</h3>
-
-                        {/* Stage Badge */}
-                        {brand.stage && (
-                            <span
-                                className="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border"
-                                style={{
-                                    backgroundColor: brand.stage.color + '22',
-                                    // Stage colours come from the dashboard; lighten them so the text stays readable
-                                    color: `color-mix(in srgb, ${brand.stage.color} 55%, white)`,
-                                    borderColor: brand.stage.color + '44',
-                                }}
-                            >
-                                {brand.stage.name}
-                            </span>
-                        )}
-                    </div>
-                    <p className="text-sm font-medium text-primary/90 line-clamp-2 leading-snug">{brand.one_liner}</p>
-                </div>
-
-                {/* Description */}
-                <div className="flex-1 mb-4">
-                    <p className="text-zinc-400 text-sm leading-relaxed line-clamp-5">
-                        {brand.description}
-                    </p>
-                </div>
-
-                {/* Footer / Meta */}
-                <div className="mt-auto flex items-center justify-between pt-4 border-t border-white/5">
-
-                    {/* Established Date */}
-                    {launchDate ? (
-                        <div className="flex items-center gap-2 text-zinc-400">
-                            <Clock size={14} />
-                            <span className="text-xs font-medium">Est. {launchDate}</span>
-                        </div>
-                    ) : (
-                        <div />
-                    )}
-
-                    {/* Visit Button (Visual) */}
-                    <div className="flex items-center gap-1 text-xs font-semibold text-white group-hover:text-primary transition-colors">
-                        Visit Website <ArrowUpRight size={14} />
+                    <div className="min-w-0">
+                        <h3 className="text-xl font-semibold leading-tight tracking-tight">{brand.name}</h3>
+                        <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                            {brand.stage && (
+                                <>
+                                    <span
+                                        aria-hidden="true"
+                                        className="h-2 w-2 rounded-full"
+                                        style={{ backgroundColor: brand.stage.color }}
+                                    />
+                                    {isComingSoon ? "Opening soon" : brand.stage.name}
+                                </>
+                            )}
+                            {since && <span>{brand.stage ? "since" : "Since"} {since}</span>}
+                        </p>
                     </div>
                 </div>
+
+                <div className="flex-1">
+                    <p className="font-medium leading-snug">{brand.one_liner}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground line-clamp-2">{brand.description}</p>
+                </div>
+
+                {brand.domain && (
+                    <span className="self-start border-b-2 border-primary text-sm font-semibold">
+                        Visit website
+                    </span>
+                )}
             </div>
-        </div>
+        </article>
     );
 
-    if (brand.domain) {
-        return (
-            <Link href={brand.domain} target="_blank" className="block w-full h-full">
-                {CardContent}
-            </Link>
-        );
-    }
+    if (!brand.domain) return card;
 
-    return <div className="block w-full h-full">{CardContent}</div>;
+    return (
+        <Link href={brand.domain} target="_blank" className="group block h-full rounded-2xl">
+            {card}
+        </Link>
+    );
 }
