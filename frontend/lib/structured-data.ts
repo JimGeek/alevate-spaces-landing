@@ -6,7 +6,7 @@ export const ORGANIZATION_JSON_LD = {
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE.url,
-    logo: `${SITE.url}/assets/logo.png`,
+    logo: `${SITE.url}/assets/logo-mark.png`,
     description: SITE.description,
     email: SITE.email,
     telephone: SITE.phone,
