@@ -4,12 +4,23 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
-import { ContactModal } from "@/components/ContactModal";
+import dynamic from "next/dynamic";
+
+// Loaded on first use so it stays out of the initial page bundle
+const ContactModal = dynamic(() => import("@/components/ContactModal").then((m) => m.ContactModal), {
+    ssr: false,
+});
 
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+    const [hasOpenedContact, setHasOpenedContact] = useState(false);
+
+    const openContactModal = () => {
+        setHasOpenedContact(true);
+        setIsContactModalOpen(true);
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -50,7 +61,7 @@ export function Navbar() {
                         <Link href="/#brands" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">Brands</Link>
                         <Link href="/founders" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">Founders</Link>
                         <button
-                            onClick={() => setIsContactModalOpen(true)}
+                            onClick={openContactModal}
                             className="px-5 py-2 text-sm font-semibold bg-primary text-primary-foreground rounded-full hover:bg-primary/90 transition-colors"
                         >
                             Get in Touch
@@ -60,6 +71,8 @@ export function Navbar() {
                     {/* Mobile Toggle */}
                     <button
                         className="md:hidden text-foreground"
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMobileMenuOpen}
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                     >
                         {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -82,7 +95,7 @@ export function Navbar() {
                         <button
                             onClick={() => {
                                 setIsMobileMenuOpen(false);
-                                setIsContactModalOpen(true);
+                                openContactModal();
                             }}
                             className="w-full px-5 py-3 text-lg font-semibold bg-primary text-primary-foreground rounded-lg"
                         >
@@ -93,10 +106,12 @@ export function Navbar() {
             </nav>
 
             {/* Contact Modal */}
-            <ContactModal
-                isOpen={isContactModalOpen}
-                onClose={() => setIsContactModalOpen(false)}
-            />
+            {hasOpenedContact && (
+                <ContactModal
+                    isOpen={isContactModalOpen}
+                    onClose={() => setIsContactModalOpen(false)}
+                />
+            )}
         </>
     );
 }

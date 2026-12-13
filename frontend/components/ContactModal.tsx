@@ -71,6 +71,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     >
                         <div className="relative overflow-hidden rounded-2xl bg-[#050505] border border-white/10 shadow-2xl p-6 md:p-8">
                             <button
+                                aria-label="Close"
                                 onClick={onClose}
                                 className="absolute right-4 top-4 p-2 text-zinc-400 hover:text-white transition-colors rounded-full hover:bg-white/10"
                             >

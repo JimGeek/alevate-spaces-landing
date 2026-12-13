@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { MessageCircle, X, Send, LogOut } from 'lucide-react';
+import { X, Send, LogOut } from 'lucide-react';
+import { ChatButton } from '@/components/ChatButton';
 import { cn } from '@/lib/utils';
 
 interface Message {
@@ -17,8 +18,8 @@ import { Check, CheckCheck } from 'lucide-react';
 const STORAGE_VISITOR_ID = 'chat_visitor_id';
 const STORAGE_CONV_ID = 'chat_conversation_id';
 
-export function ChatWidget() {
-    const [isOpen, setIsOpen] = useState(false);
+export function ChatWidget({ initialOpen = false }: { initialOpen?: boolean }) {
+    const [isOpen, setIsOpen] = useState(initialOpen);
     const [messages, setMessages] = useState<Message[]>([]);
     const [inputValue, setInputValue] = useState('');
     const [visitorId, setVisitorId] = useState('');
@@ -202,11 +203,12 @@ export function ChatWidget() {
             }
         };
 
+        const pageTitle = document.title;
         const interval = setInterval(fetchMessages, 5000);
 
         const handleVisibilityChange = () => {
             if (!document.hidden) {
-                document.title = 'Alevate Spaces | House of Brands';
+                document.title = pageTitle;
             }
         };
         document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -219,14 +221,7 @@ export function ChatWidget() {
 
     return (
         <div className="fixed bottom-6 right-6 z-50">
-            {!isOpen && (
-                <button
-                    onClick={() => setIsOpen(true)}
-                    className="flex items-center justify-center rounded-full w-14 h-14 shadow-xl bg-primary hover:bg-primary/90 transition-all duration-300 hover:scale-105"
-                >
-                    <MessageCircle className="w-8 h-8 text-primary-foreground" />
-                </button>
-            )}
+            {!isOpen && <ChatButton onClick={() => setIsOpen(true)} />}
 
             {isOpen && (
                 <div className="bg-card border border-border rounded-2xl shadow-2xl w-[350px] h-[500px] flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 fade-in duration-300">
@@ -250,6 +245,7 @@ export function ChatWidget() {
                             )}
                             <button
                                 onClick={() => setIsOpen(false)}
+                                aria-label="Close chat"
                                 className="hover:bg-primary/20 text-primary-foreground p-1 rounded-full text-white"
                             >
                                 <X className="w-5 h-5" />
@@ -268,6 +264,7 @@ export function ChatWidget() {
                                 onChange={e => setVisitorName(e.target.value)}
                                 onKeyDown={e => e.key === 'Enter' && startChat()}
                                 placeholder="Your Name"
+                                aria-label="Your name"
                                 className="w-full px-4 py-2 rounded-md border border-input bg-transparent"
                             />
                             <button
@@ -319,11 +316,13 @@ export function ChatWidget() {
                                     value={inputValue}
                                     onChange={e => setInputValue(e.target.value)}
                                     placeholder="Type a message..."
+                                    aria-label="Message"
                                     onKeyDown={e => e.key === 'Enter' && sendMessage()}
                                     className="flex-1 px-3 py-2 text-sm rounded-md border border-input bg-transparent shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                                 />
                                 <button
                                     onClick={sendMessage}
+                                    aria-label="Send message"
                                     disabled={!inputValue.trim()}
                                     className="bg-primary text-primary-foreground h-9 w-9 rounded-md flex items-center justify-center disabled:opacity-50"
                                 >

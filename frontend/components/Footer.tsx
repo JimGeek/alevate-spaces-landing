@@ -11,16 +11,16 @@ export function Footer() {
 
                         <div className="space-y-2 text-muted-foreground">
                             <p className="flex items-center gap-2 justify-center md:justify-start hover:text-primary transition-colors cursor-pointer">
-                                <span className="font-semibold text-white">Email:</span> contact@alevate.space
+                                <span className="font-semibold text-white">Email:</span> <a href="mailto:contact@alevate.space">contact@alevate.space</a>
                             </p>
                             <p className="flex items-center gap-2 justify-center md:justify-start hover:text-primary transition-colors cursor-pointer">
-                                <span className="font-semibold text-white">Phone:</span> +91 86900 62814
+                                <span className="font-semibold text-white">Phone:</span> <a href="tel:+918690062814">+91 86900 62814</a>
                             </p>
                         </div>
                     </div>
 
                     <div className="flex flex-col items-center md:items-end gap-6">
-                        <div className="text-right text-sm text-muted-foreground/60">
+                        <div className="text-right text-sm text-muted-foreground">
                             <p>Proudly built in <span className="text-white hover:text-primary transition-colors cursor-default">Vadodara, Gujarat</span>.</p>
                             <p className="mt-1">Make in India 🇮🇳</p>
                         </div>
@@ -28,14 +28,14 @@ export function Footer() {
                 </div>
 
                 <div className="pt-8 border-t border-white/5 text-center flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div className="text-sm text-muted-foreground/40 space-y-1">
+                    <div className="text-sm text-muted-foreground space-y-1">
                         <p>© 2026 Alevate Spaces Private Limited. All rights reserved.</p>
                         <p>
                             <a href="https://www.contentos.social" className="hover:text-white transition-colors">ContentOS</a>{' '}
                             by Alevate Spaces Private Limited
                         </p>
                     </div>
-                    <div className="flex gap-6 text-sm text-muted-foreground/40">
+                    <div className="flex gap-6 text-sm text-muted-foreground">
                         <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
                         <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
                     </div>

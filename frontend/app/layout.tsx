@@ -1,16 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ChatWidget } from "@/components/ChatWidget";
+import { ChatLauncher } from "@/components/ChatLauncher";
+import { SITE } from "@/lib/site";
+import { ORGANIZATION_JSON_LD } from "@/lib/structured-data";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 export const metadata: Metadata = {
-  title: "Alevate Spaces | House of Brands",
-  description: "A premier collection of D2C brands.",
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
 
 export default function RootLayout({
   children,
@@ -37,8 +45,12 @@ export default function RootLayout({
         className={cn(outfit.variable, "font-sans antialiased bg-background text-foreground selection:bg-primary selection:text-primary-foreground")}
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         {children}
-        <ChatWidget />
+        <ChatLauncher />
       </body>
     </html>
   );

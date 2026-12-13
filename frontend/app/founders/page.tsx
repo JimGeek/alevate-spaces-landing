@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CareersSection } from "@/components/CareersSection";
@@ -5,7 +6,12 @@ import { Founder } from "@/types";
 import { Quote, Linkedin, Hammer, Lightbulb, Users } from "lucide-react";
 import Image from "next/image";
 
-export const dynamic = 'force-dynamic';
+export const metadata: Metadata = {
+    title: "Founders",
+    description:
+        "Meet Jimit Shah and Nupur Shah, founders of Alevate Spaces, building a vertically integrated house of brands for construction and interiors. See open careers.",
+    alternates: { canonical: "/founders" },
+};
 
 const FOUNDERS: Founder[] = [
     {
@@ -44,7 +50,6 @@ export default async function FoundersPage() {
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 bg-[#050505]">
                     <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
                     <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-                    <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 pointer-events-none" />
                 </div>
 
                 <div className="container mx-auto">
@@ -108,7 +113,7 @@ export default async function FoundersPage() {
                                             alt={founder.name}
                                             fill
                                             className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                            sizes="(max-width: 1024px) 100vw, 40vw"
                                         />
                                     </div>
                                     {/* Quote Overlay */}
@@ -134,7 +139,7 @@ export default async function FoundersPage() {
                                     </div>
                                     <div className="flex gap-4">
                                         {founder.linkedin_url && (
-                                            <a href={founder.linkedin_url} target="_blank" rel="noreferrer" className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-foreground hover:text-primary transition-all border border-white/5">
+                                            <a href={founder.linkedin_url} target="_blank" rel="noreferrer" aria-label={`${founder.name} on LinkedIn`} className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-foreground hover:text-primary transition-all border border-white/5">
                                                 <Linkedin size={20} />
                                             </a>
                                         )}
