@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { FounderStory } from "@/components/FounderStory";
 import { CareersSection } from "@/components/CareersSection";
 import { Founder } from "@/types";
-import { Hammer, Lightbulb } from "lucide-react";
+import { FoundersHero } from "@/components/FoundersHero";
+import { OneChain } from "@/components/OneChain";
 
 export const metadata: Metadata = {
     title: "Founders",
@@ -45,55 +46,14 @@ export default async function FoundersPage() {
         <main className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-primary-foreground">
             <Navbar />
 
-            {/* 1. Vision Hero Section */}
-            <section className="relative pt-40 pb-24 px-6 overflow-hidden flex flex-col items-center text-center">
-                <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 bg-[#050505]">
-                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-                </div>
+            <FoundersHero />
 
-                <div className="container mx-auto">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-primary font-medium uppercase tracking-widest mb-8 backdrop-blur-md">
-                        <Lightbulb className="w-4 h-4" />
-                        Our Vision
-                    </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40">
-                        Redefining the <br />
-                        <span className="text-white">Art of Living.</span>
-                    </h1>
-                    <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
-                        "We aren't just building homes; we are constructing an ecosystem where design, technology, and manufacturing converge to create seamless living experiences."
-                    </p>
-                </div>
-            </section>
+            <OneChain />
 
-            {/* 2. Philosophy Section */}
-            <section className="py-20 border-y border-white/5 bg-white/[0.02]">
-                <div className="container mx-auto px-6">
-                    <div className="grid md:grid-cols-3 gap-12">
-                        <div className="col-span-1 md:col-span-1">
-                            <h2 className="text-3xl font-bold mb-4 flex items-center gap-3">
-                                <Hammer className="hidden md:block w-8 h-8 text-primary" />
-                                The "Why"
-                            </h2>
-                            <div className="h-1 w-20 bg-primary mb-6" />
-                        </div>
-                        <div className="col-span-1 md:col-span-2 space-y-6 text-lg text-muted-foreground leading-relaxed">
-                            <p>
-                                The construction and interior industry has been fragmented for too long. Homeowners navigate a maze of contractors, designers, and suppliers, often resulting in compromised quality and inflated costs.
-                            </p>
-                            <p>
-                                <strong className="text-foreground">Alevate Spaces</strong> was born from a desire to solve this. By vertically integrating the entire supply chain through our Gigafactory, we bring control back to the creator and value back to the customer.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* 3. Meet the Founders */}
+            {/* Meet the Founders */}
             <FounderStory founders={founders} />
 
-            {/* 4. Careers Section */}
+            {/* Careers */}
             <CareersSection />
 
             <Footer />

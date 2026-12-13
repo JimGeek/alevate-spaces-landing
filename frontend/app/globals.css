@@ -109,3 +109,42 @@
   .animate-fade-rise,
   .animate-drift { animation: none; }
 }
+
+/* A line through the old way. Where scroll-driven animation is supported it is
+   drawn as the heading scrolls into view; elsewhere it is simply there. */
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  top: 55%;
+  height: 0.07em;
+  background: hsl(var(--primary));
+  transform-origin: left;
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strike::after {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+/* Keeps the tangled line restless */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+.animate-dash { animation: dash-flow 1s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash { animation: none; }
+}

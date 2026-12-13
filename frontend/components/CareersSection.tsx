@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    Briefcase, MapPin, X, ArrowRight, Loader2, CheckCircle,
+    MapPin, X, ArrowRight, Loader2, CheckCircle,
     Clock, Monitor, Users, IndianRupee, Upload, Linkedin,
-    ChevronRight, Calendar,
+    Calendar,
 } from "lucide-react";
 
 interface JobPosting {
@@ -130,22 +131,30 @@ export function CareersSection() {
     const activeModal = detailJob || applyJob;
 
     return (
-        <section className="py-32 bg-gradient-to-b from-[#050505] to-background border-t border-white/5">
-            <div className="container mx-auto px-6">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-primary font-medium uppercase tracking-widest mb-6">
-                        <Briefcase className="w-3.5 h-3.5" />
-                        Careers
-                    </div>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
-                        Come Join The Revolution
+        <section id="careers" className="scroll-mt-20 pb-24 bg-background">
+            <div className="relative mb-16 flex min-h-[75vh] items-end overflow-hidden">
+                <Image
+                    src="/images/gigafactory-isometric.png"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent" />
+                <div className="relative container mx-auto px-6 pb-4">
+                    <h2 className="text-[13vw] md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.95]">
+                        Build what
+                        <span className="block text-primary">India lives in.</span>
                     </h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                        We're building the future of living. Join a team that moves fast, thinks big, and builds things that matter.
+                    <p className="mt-6 text-lg md:text-2xl font-light text-zinc-300 max-w-2xl">
+                        We&apos;re building the future of living. Join a team that moves fast, thinks big, and builds things that matter.
                     </p>
                 </div>
+            </div>
 
+            <div className="container mx-auto px-6">
+                {/* Header */}
                 {/* Job Listings */}
                 {loading ? (
                     <div className="flex justify-center py-16">
@@ -163,91 +172,51 @@ export function CareersSection() {
                         </p>
                     </div>
                 ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-                        {jobs.map((job, i) => {
+                    <ul className="mb-12 border-t border-white/10">
+                        {jobs.map((job) => {
                             const salary = formatSalary(job.salary_min, job.salary_max);
+                            const facts = [
+                                job.department,
+                                job.location,
+                                job.work_type && (WORK_TYPE_LABELS[job.work_type] || job.work_type),
+                                job.employment_type && (EMPLOYMENT_TYPE_LABELS[job.employment_type] || job.employment_type),
+                                job.timing,
+                                salary,
+                                job.closing_date &&
+                                    `Apply by ${new Date(job.closing_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`,
+                            ].filter(Boolean);
+
                             return (
-                                <motion.div
+                                <li
                                     key={job.id}
-                                    initial={{ opacity: 0, y: 16 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.4, delay: i * 0.08 }}
-                                    className="group relative flex flex-col p-6 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-primary/30 transition-all duration-300"
+                                    className="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-white/10 py-7"
                                 >
-                                    {/* Top */}
-                                    <div className="flex items-start justify-between gap-3 mb-4">
-                                        <div>
-                                            <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">{job.department}</p>
-                                            <h3 className="text-lg font-bold text-white">{job.title}</h3>
-                                        </div>
-                                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                                            <Briefcase className="w-4 h-4 text-primary" />
-                                        </div>
+                                    <div>
+                                        <h3 className="text-2xl font-semibold">{job.title}</h3>
+                                        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
+                                            {facts.map((fact) => (
+                                                <li key={String(fact)}>{fact}</li>
+                                            ))}
+                                        </ul>
                                     </div>
-
-                                    {/* Meta badges */}
-                                    <div className="flex flex-wrap gap-2 mb-4">
-                                        {job.location && (
-                                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full">
-                                                <MapPin className="w-3 h-3" /> {job.location}
-                                            </span>
-                                        )}
-                                        {job.work_type && (
-                                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full">
-                                                <Monitor className="w-3 h-3" /> {WORK_TYPE_LABELS[job.work_type] || job.work_type}
-                                            </span>
-                                        )}
-                                        {job.employment_type && (
-                                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full">
-                                                <Users className="w-3 h-3" /> {EMPLOYMENT_TYPE_LABELS[job.employment_type] || job.employment_type}
-                                            </span>
-                                        )}
-                                        {job.timing && (
-                                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground bg-white/5 px-2 py-1 rounded-full">
-                                                <Clock className="w-3 h-3" /> {job.timing}
-                                            </span>
-                                        )}
-                                    </div>
-
-                                    {/* Salary */}
-                                    {salary && (
-                                        <div className="flex items-center gap-1 text-sm font-semibold text-green-400 mb-3">
-                                            <IndianRupee className="w-3.5 h-3.5" /> {salary}
-                                        </div>
-                                    )}
-
-                                    {/* Description preview */}
-                                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1 mb-4">
-                                        {job.description}
-                                    </p>
-
-                                    {/* Closing date */}
-                                    {job.closing_date && (
-                                        <p className="text-xs text-muted-foreground mb-4 flex items-center gap-1">
-                                            <Calendar className="w-3 h-3" />
-                                            Apply by {new Date(job.closing_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
-                                        </p>
-                                    )}
-
-                                    {/* Actions */}
-                                    <div className="flex gap-2">
+                                    <div className="flex shrink-0 gap-3">
                                         <button
                                             onClick={() => openDetail(job)}
-                                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white text-sm font-medium border border-white/10 transition-all duration-200"
+                                            className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-primary/60 transition-colors"
                                         >
-                                            View Details <ChevronRight className="w-3.5 h-3.5" />
+                                            View details
                                         </button>
                                         <button
                                             onClick={() => openApply(job)}
-                                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-sm font-semibold transition-all duration-200"
+                                            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                                         >
-                                            Apply Now <ArrowRight className="w-3.5 h-3.5" />
+                                            Apply now
                                         </button>
                                     </div>
-                                </motion.div>
+                                </li>
                             );
                         })}
-                    </div>
+                    </ul>
                 )}
 
                 <p className="text-center text-sm text-muted-foreground">
